@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--font-fallback: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+	color-scheme: light;
+}
+
+@layer base {
+	body {
+		@apply min-h-screen bg-concrete text-charcoal antialiased;
+		font-family: 'Space Grotesk', var(--font-fallback);
+		letter-spacing: -0.01em;
+	}
+
+	::selection {
+		@apply bg-charcoal text-concrete;
+	}
+}
+
+@layer utilities {
+	.noise-grid {
+		background-image:
+			repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0, rgba(0, 0, 0, 0.04) 1px, transparent 1px, transparent 120px),
+			repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0, rgba(0, 0, 0, 0.04) 1px, transparent 1px, transparent 120px),
+			linear-gradient(135deg, #fafafa, #f2f2f0 45%, #ebebe7);
+	}
+
+	.noise-grain {
+		position: relative;
+	}
+
+	.noise-grain::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"%3E%3Crect width="1" height="1" fill="rgba(0,0,0,0.08)"/%3E%3C/svg%3E');
+		opacity: 0.35;
+		pointer-events: none;
+		mix-blend-mode: multiply;
+	}
+
+	.welded-divider {
+		background-image: linear-gradient(90deg, transparent 0, transparent 20px, rgba(0, 0, 0, 0.18) 20px, rgba(0, 0, 0, 0.18) 22px, transparent 22px);
+		background-size: 24px 2px;
+	}
+
+	.slab-shadow {
+		box-shadow: -8px -8px 0 0 #0d0d0c;
+	}
+}
